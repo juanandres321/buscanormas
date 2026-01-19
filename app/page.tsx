@@ -99,9 +99,15 @@ export default function MinceturViewer() {
     setError('');
     
     try {
-      const url = `https://www.gob.pe/institucion/mincetur/colecciones/843-certificacion-ambiental-resoluciones-directorales-emitidas?filter%5Bstart_date%5D=${startDate}&filter%5Bend_date%5D=${endDate}&filter%5Bterms%5D=${encodeURIComponent(searchTerm)}&filter%5Border%5D=publication_asc&filter%5Bper_page%5D=25`;
+      // Usar la API route local en lugar de llamar directamente a gob.pe
+      const url = `/api/mincetur?start_date=${startDate}&end_date=${endDate}&terms=${encodeURIComponent(searchTerm)}&order=${encodeURIComponent('publication_asc')}&per_page=25`;
       
       const response = await fetch(url);
+      
+      if (!response.ok) {
+        throw new Error('Error al obtener los datos');
+      }
+      
       const text = await response.text();
       
       // Debug: Mostrar los primeros caracteres de la respuesta
